@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="HOOK catches the technology stories that matter to you.">
+  <title>HOOK — Catch what matters</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="HOOK home">
+      <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M22.3 4.8c-7.4.2-13.6 5.7-14.2 12.8-.5 5.7 3.7 9.1 8.2 8.3l-.1 5.1 4.8-5.2c7.6-1.4 11.1-7.5 9.4-13.4-1.1-4-4.1-6.5-8.1-7.6ZM16.4 17.5a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Zm7.3 0a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Z"/></svg></span>
+      <span class="brand-word">HOOK<span class="brand-period">.</span><small>CATCH WHAT MATTERS</small></span>
+    </a>
+    <label class="searchbox" for="global-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg><input id="global-search" type="search" placeholder="Search the signal…" autocomplete="off"><kbd>⌘ K</kbd></label>
+    <div class="top-actions">
+      <button class="icon-button sync-button" id="sync-button" title="Catch up on sources" aria-label="Catch up on sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 10a7.5 7.5 0 0 1 13-2.4L20 12M4 17v-5h5"/><path d="M19.2 14a7.5 7.5 0 0 1-13 2.4L4 12"/></svg></button>
+      <button class="icon-button notice-button" id="notice-button" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><i id="notice-dot"></i></button>
+      <button class="theme-toggle" id="theme-toggle" title="Change color theme" aria-label="Change color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.2A8.9 8.9 0 0 1 9.8 3.3 9 9 0 1 0 20.7 14.2Z"/></svg></button>
+      <button class="avatar-button" id="account-button" aria-label="Open your account"><span id="top-avatar">G</span></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="left-rail">
+      <div class="rail-profile" id="rail-profile">
+        <div class="avatar avatar-large" id="rail-avatar">G</div>
+        <div class="rail-profile-copy"><strong id="rail-name">Guest reader</strong><span id="rail-handle">Find your signal</span></div>
+        <button class="tiny-chevron" id="profile-menu" aria-label="Profile menu">⌄</button>
+      </div>
+      <p class="rail-label">YOUR SPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>For you</span><b class="nav-count" id="feed-count">—</b></button>
+        <button class="nav-item" data-view="latest"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span>Latest</span></button>
+        <button class="nav-item" data-view="trending"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-3.8-2.7-6.2-3.8-7.3-.7 2-2.2 2.6-2.2 2.6S13.5 5 9 2c.6 5.3-4 7.4-4 13a7 7 0 0 0 7 7Z"/><path d="M12 22a3.3 3.3 0 0 0 3.3-3.3c0-1.6-1.2-2.8-1.8-3.4-.3 1-1.1 1.4-1.1 1.4s-.1-2.3-2.1-3.8c.2 2.4-1.6 3.4-1.6 5.8A3.3 3.3 0 0 0 12 22Z"/></svg></span><span>Signals</span><span class="nav-live">LIVE</span></button>
+      </nav>
+      <div class="rail-divider"></div>
+      <p class="rail-label">YOUR LIBRARY</p>
+      <nav class="main-nav" aria-label="Your library">
+        <button class="nav-item" data-view="saved"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.6L6 21z"/></svg></span><span>Saved stories</span></button>
+        <button class="nav-item" data-view="following"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M18 8v6m-3-3h6"/></svg></span><span>Following</span></button>
+        <button class="nav-item" data-view="activity"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-7"/></svg></span><span>Your impact</span></button>
+      </nav>
+      <div class="rail-divider"></div>
+      <div class="topic-title-row"><p class="rail-label">TOPICS</p><button id="edit-topics" class="plus-button" aria-label="Edit topics">+</button></div>
+      <div id="topic-nav" class="topic-nav"></div>
+      <div class="rail-bottom"><div class="mini-signal"><span class="mini-spark">✳</span><div><strong>Your feed, by design.</strong><p>No doom scroll. Just your signal.</p></div></div><span class="version-note">HOOK LOCAL · PRIVATE BY DEFAULT</span></div>
+    </aside>
+
+    <main class="main-column" id="main-column">
+      <section class="welcome-row">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span><span id="feed-eyebrow">YOUR DAILY SIGNAL</span><span class="eyebrow-line"></span><span class="date-label" id="today-label"></span></div><h1 id="page-title">The signal,<br><em>sorted.</em></h1><p id="page-subtitle">A little less noise. A lot more of what matters to you.</p></div>
+        <div class="welcome-mark" aria-hidden="true"><span>H</span><i></i><b></b></div>
+      </section>
+      <section class="feed-control-row">
+        <div class="feed-tabs" role="tablist" aria-label="Feed order"><button class="feed-tab selected" data-mode="for-you">For you <span class="tab-spark">✳</span></button><button class="feed-tab" data-mode="latest">Latest</button><button class="feed-tab" data-mode="trending">Trending</button></div>
+        <div class="feed-filter"><button id="filter-button" class="filter-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>Personalized</span><i></i></button></div>
+      </section>
+      <div class="feed-status" id="feed-status"></div>
+      <section class="story-feed" id="story-feed" aria-live="polite"><div class="skeleton-card"></div><div class="skeleton-card"></div></section>
+      <div class="feed-end" id="feed-end"><span class="end-star">✳</span><p>That’s your signal for now.</p><span>We’ll keep listening.</span></div>
+      <footer class="mobile-footer"><span>HOOK © 2026</span><span>CATCH WHAT MATTERS</span></footer>
+    </main>
+
+    <aside class="right-rail">
+      <section class="right-card signal-card">
+        <div class="right-card-heading"><span>YOUR SIGNAL</span><button class="more-button" aria-label="More options">···</button></div>
+        <div class="signal-score-row"><div class="signal-ring"><span id="signal-score">—</span></div><div class="signal-score-copy"><strong id="signal-caption">Taking shape</strong><span>Your feed gets smarter with you.</span></div></div>
+        <div class="topic-progress-list" id="topic-progress"></div>
+        <button class="text-link" id="tune-feed">Tune your signal <span>↗</span></button>
+      </section>
+      <section class="right-card pulse-card">
+        <div class="right-card-heading"><span>THE PULSE</span><span class="pulse-live"><i></i> LIVE</span></div>
+        <div class="pulse-title">What the community<br>is <em>noticing.</em></div>
+        <div class="pulse-list" id="pulse-list"></div>
+        <button class="text-link" data-open="trending">Explore all signals <span>↗</span></button>
+      </section>
+      <section class="right-card people-card">
+        <div class="right-card-heading"><span>PEOPLE TO FOLLOW</span><button id="refresh-people" class="tiny-refresh" title="Refresh suggestions">↻</button></div>
+        <div id="people-list"></div>
+        <button class="text-link" data-open="following">Find your people <span>↗</span></button>
+      </section>
+      <section class="trust-card"><div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.7 3.2 8.3 7.5 9.8 4.3-1.5 7.5-5.1 7.5-9.8V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><div><strong>Signal with sources.</strong><p>We link back to publishers and show where each story came from. You decide what to trust.</p></div></section>
+      <div class="right-footer"><span>About</span><span>Guidelines</span><span>Privacy</span><span>Terms</span><small>Made for curious minds · 2026</small></div>
+    </aside>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>For you</span></button><button data-view="latest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Latest</span></button><button data-view="trending"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-3.8-2.7-6.2-3.8-7.3-.7 2-2.2 2.6-2.2 2.6S13.5 5 9 2c.6 5.3-4 7.4-4 13a7 7 0 0 0 7 7Z"/></svg><span>Signals</span></button><button data-view="saved"><svg viewBox="0 0 24 24"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.6L6 21z"/></svg><span>Saved</span></button><button id="mobile-account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Profile</span></button></nav>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-root" id="modal-root"></div>
+</body>
+</html>
